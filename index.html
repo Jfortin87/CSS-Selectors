@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://www.w3schools.com/lib/w3.js"></script>
+    <!--! W3 Schools Lib -->
+    <link rel="stylesheet" type="text/css" href="./css/index.css" />
+
+    <title>CSS Selectors</title>
+</head>
+
+<body>
+    <nav class="nav_Cont">
+        <ul id="searchList">
+            <li><a href="#top">Top</a></li>
+            <li><a href="#all">*</a></li>
+            <li><a href="#element">Element Sel</a></li>
+            <li><a href="#class">Class Sel</a></li>
+            <li><a href="#id">Id Sel</a></li>
+            <li><a href="#multi">Multi Sel</a></li>
+            <li><a href="#comma">Comma Sel</a></li>
+            <li><a href="#descendant">Descendant Sel</a></li>
+            <li><a href="#adjacent">Adjacent Sel</a></li>
+            <li><a href="#child">Child Sel</a></li>
+            <li><a href="#sibling">Sibling Sel</a></li>
+            <li><a href="#attributeSel">Attribute Sel</a></li>
+            <li><a href="#att&att">Attr = Val</a></li>
+            <li><a href="#attributeOne">Attr ~= Val</a></li>
+            <li><a href="#partial">Attr *= Val</a></li>
+            <li><a href="#startingValue">Attr ⌃= Val</a></li>
+            <li><a href="#endingValue">Attr $= Val</a></li>
+            <!--! <li><a href="">Pseudo Class</a></li> -->
+            <!--!<li><a href="">Focus</a></li> -->
+            <!--!<li><a href="">Checked</a></li> -->
+            <li><a href="#disabled">Disabled</a></li>
+            <!--!<li><a href="">Enabled</a></li> -->
+            <!--!<li><a href="">Valid</a></li> -->
+            <!--!<li><a href="">Invalid</a></li> -->
+            <!--!<li><a href="">Required</a></li> -->
+            <!--!<li><a href="">Optional</a></li> -->
+            <li><a href="#firstChild">First-Child</a></li>
+            <li><a href="#lastChild">Last-Child</a></li>
+            <li><a href="#nthChild">Nth-Child</a></li>
+            <li><a href="#nthLastChild">Nth-Last-Child</a></li>
+            <li><a href="#onlyChild">Only-Child</a></li>
+            <li><a href="#firstType">First-Of-Type</a></li>
+            <li><a href="#lastType">Last-Of-Type</a></li>
+            <li><a href="#nthType">Nth-Of-Type</a></li>
+            <li><a href="#nthLastType">Nth-Last-Of-Type</a></li>
+            <li><a href="#onlyOfType">Only-Of-Type</a></li>
+            <!--!<li><a href="">Target</a></li> -->
+            <li><a href="#not">Not()</a></li>
+            <li><a href="#has">Has()</a></li>
+            <!--!<li><a href="">Before()</a></li> -->
+            <!--!<li><a href="">After()</a></li> -->
+            <li><a href="#firstLetter">First-Letter</a></li>
+            <li><a href="#firstLine">First-Line</a></li>
+            <li><a href="#placeHolder">Placeholder</a></li>
+            <li><a href="#selection">Selection</a></li>
+            <li><a href="#marker">Marker</a></li>
+            <li><a href="#bottom">Bottom</a></li>
+            <!-- <li><a href="">1</a></li>
+                <li><a href="">1</a></li>
+                <li><a href="">1</a></li>
+                <li><a href="">1</a></li> -->
+        </ul>
+        <input id="searchInput" oninput="w3.filterHTML('#searchList', 'li', this.value)"
+            placeholder="Search for Selector.." />
+    </nav>
+
+    <main id="Main_Cont">
+        <section id="top" class="intro_Cont">
+            <h1>CSS Selectors</h1>
+
+            <h4>
+                Unveiling the Power of CSS Selectors: Navigating the Web
+                Design Landscape
+            </h4>
+
+            <p>
+                In the intricate realm of web development, where aesthetics
+                and functionality converge, CSS (Cascading Style Sheets)
+                serves as a crucial tool for crafting captivating and
+                user-friendly interfaces. At the heart of this styling
+                language lies a versatile feature known as "selectors" – the
+                architects behind the virtual brushstrokes that paint the
+                digital canvas. CSS selectors are the key to precisely
+                targeting HTML elements, enabling developers to apply styles
+                and bring their creative visions to life. From the
+                foundational simplicity of tag selectors to the intricate
+                specificity of attribute and pseudo-class selectors, this
+                journey will delve into the diverse world of CSS selectors,
+                offering insights into their classifications, applications,
+                and their pivotal role in shaping the visual web experience.
+                Whether you're a beginner taking your first steps into the
+                world of web design or an experienced developer seeking to
+                refine your skills, the exploration of CSS selectors
+                promises to be an illuminating expedition into the art and
+                science of designing for the digital realm.
+            </p>
+            <p id="selectorKindQuest">
+                CSS selectors are used to "find" (or select) the HTML
+                elements you want to style. We can divide CSS selectors into
+                five categories:
+            </p>
+
+            <section id="selectorKindList">
+                Simple selectors (select elements based on name, id, class)
+                <br />
+                Combinator selectors (select elements based on a specific
+                relationship between them) <br />
+                Pseudo-class selectors (select elements based on a certain
+                state) <br />
+                Pseudo-elements selectors (select and style a part of an
+                element) <br />
+                Attribute selectors (select elements based on an attribute
+                or attribute value) <br />
+                Pseudo-Classes start with a colon character (:). <br />
+                Pseudo-Elements start with two colons (::).
+            </section>
+
+            <p></p>
+        </section>
+
+        <!--!  Universal Sel -->
+        <section id="all" class="card_Cont">
+            <h2>* Universal Selector</h2>
+            <pre><p>
+            *  {
+                Margin: 0;
+                Padding: 0;
+            }
+            </p></pre>
+            <section class="visual_Cont">
+                With Out * Selector
+                <h3>H3</h3>
+                <div>Div</div>
+                <div>Div</div>
+                <ul>
+                    UL
+                    <li class="withOut">List Item</li>
+                </ul>
+            </section>
+            <section class="visual_Cont">
+                With * Selector
+                <h3>H3</h3>
+                <div>Div</div>
+                <div>Div</div>
+                <ul>
+                    UL
+                    <li class="with">List Item</li>
+                </ul>
+                <p>
+                    The CSS <b>Universal</b> selector <b> *</b> matches
+                    elements of any type. The universal selector is a
+                    special type selector and can therefore be namespaced
+                    when using @namespace. This is useful when dealing with
+                    documents containing multiple namespaces such as HTML
+                    with inline SVG or MathML, or XML that mixes multiple
+                    vocabularies.<br />
+                    Above you will notice how the list item acts without the
+                    universal operator <b>(*)</b> in the first box, and with
+                    it the list item is moved left to beginning of parent
+                    and does not display bullets. <br />
+                    <b>ns | * _ matches all elements in namespace ns,<br />
+                        * | * _ matches all elements, <br />
+                        | * _ matches all elements without any declared
+                        namespace</b>
+                </p>
+            </section>
+        </section>
+
+        <!--!  Element Sel -->
+        <section id="element" class="card_Cont">
+            <h2>Element Selector</h2>
+            <pre><p>
+        div  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>H3</h3>
+                <div id="active">Div</div>
+                <div id="active">Div</div>
+                <ul>
+                    UL
+                    <li class="li">List Item</li>
+                </ul>
+                <p>
+                    The <b>Element</b> selector selects all of the specified
+                    element by HTML tag name. Example: body, nav, header
+                    tags, p, div, or semantics: section, aside, quote and so
+                    on. Above were calling the element <b>Div</b> and
+                    changing the background color to aquamarine. You will
+                    notice both
+                    <b>Div</b>
+                    containers are filled in.
+                </p>
+            </section>
+        </section>
+
+        <!--!  Class Sel -->
+        <section id="class" class="card_Cont">
+            <h2>Class Selector</h2>
+            <pre><p>
+        .class  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3 id="active">.class</h3>
+                <div>Div</div>
+                <div>Div</div>
+                <ul>
+                    UL
+                    <li class="li">List Item</li>
+                </ul>
+                <p>
+                    The <b>Class</b> selector, selects elements with a
+                    specific class attribute. Select all elements with the
+                    specified class name. Above were selecting the element
+                    with the class name <b>.class</b> and changing the
+                    background to aquamarine. You will notice the
+                    <b>.class</b> box is filled in.
+                </p>
+            </section>
+        </section>
+
+        <!--!  ID Sel -->
+        <section id="id" class="card_Cont">
+            <h2>ID Selector</h2>
+            <pre><p>
+        #id  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3 id="active">#id</h3>
+                <div>Div</div>
+                <div>Div</div>
+                <ul>
+                    UL
+                    <li class="li">List Item</li>
+                </ul>
+                <p>
+                    The <b>ID</b> selector matches an element based on the
+                    value of the element's id attribute. In order for the
+                    element to be selected, its id attribute must match
+                    exactly the value given in the selector. The id
+                    attribute is used to point to a specific style
+                    declaration in a style sheet. It is also used by
+                    JavaScript to access and manipulate the element with the
+                    specific id. <b>Note:</b> The id name is case sensitive!
+                    The id name must contain at least one character, cannot
+                    start with a number, and must not contain white spaces
+                    (spaces, tabs, etc.).
+                </p>
+            </section>
+        </section>
+
+        <!--!  Multi Sel -->
+        <section id="multi" class="card_Cont">
+            <h2>Multiple Selectors</h2>
+            <pre><p>
+        #active.class  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3 id="active">#id</h3>
+                <div class="class">.class</div>
+                <div>Div</div>
+                <ul>
+                    UL
+                    <li class="li">List Item</li>
+                </ul>
+                <p>
+                    Chain two or more classes or Id's to select an element
+                    that have the specified class name or Id.
+                </p>
+            </section>
+        </section>
+
+        <!--!  Comma Combinator -->
+        <section id="comma" class="card_Cont">
+            <h2>Comma Combinator</h2>
+            <pre><p>
+        .class-1, .class-2  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3 id="active">.class-1</h3>
+                <div>Div</div>
+                <div id="active">.class-2</div>
+                <ul>
+                    UL
+                    <li class="li">List Item</li>
+                </ul>
+                <p>
+                    You can write multiple selectors separated by commas, to
+                    apply the same rule to multiple sets of selected
+                    elements at once. Above we select <b>.class-1</b> &
+                    <b>.class-2</b>.
+                </p>
+            </section>
+        </section>
+
+        <!--!  Descendant Selector  -->
+        <section id="descendant" class="card_Cont">
+            <h2>Descendant Selector</h2>
+            <pre><p>
+        ul li  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>H3</h3>
+                <div>Div</div>
+                <div>Div</div>
+                <ul>
+                    UL
+                    <li id="active" class="li">List Item</li>
+                </ul>
+                <p>
+                    The <b>Descendant</b> combinator — typically represented
+                    by a single space <b> (" ")</b> character — combines two
+                    selectors such that elements matched by the second
+                    selector are selected if they have an ancestor (parent,
+                    parent's parent, parent's parent's parent, etc.) element
+                    matching the first selector. Selectors that utilize a
+                    descendant combinator are called descendant selectors.
+                    Above we select the <b>List Item</b> in UL element.
+                </p>
+            </section>
+        </section>
+
+        <!--!  Adjacent Selector  -->
+        <section id="adjacent" class="card_Cont">
+            <h2>Adjacent Selector</h2>
+            <pre><p>
+        .item-1 + div  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>.item-1</h3>
+                <div id="active">Div</div>
+                <div>Div</div>
+                <ul>
+                    UL
+                    <li class="li">List Item</li>
+                </ul>
+                <p>
+                    The <b>Adjacent</b> sibling combinator
+                    <b> + </b> separates two selectors and matches the
+                    second element only if it immediately follows the first
+                    element, and both are children of the same parent
+                    element.
+                </p>
+            </section>
+        </section>
+
+        <!--!  Child Selector  -->
+        <section id="child" class="card_Cont">
+            <h2>Child Selector</h2>
+            <pre><p>
+        ul > li  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>H3</h3>
+                <div>Div</div>
+                <div>Div</div>
+                <ul>
+                    UL
+                    <li id="active" class="li">List Item</li>
+                    <li id="active" class="li">List Item</li>
+                </ul>
+                <p>
+                    The <b>Child</b> combinator uses a <b> > </b> sign to
+                    select element(s) that are direct children to the first
+                    element. Elements matched by the second selector must be
+                    the immediate children of the elements matched by the
+                    first selector. Above we select the
+                    <b>List Item</b> element in Ul.
+                </p>
+            </section>
+        </section>
+
+        <!--!  General Sibling Selector  -->
+        <section id="sibling" class="card_Cont">
+            <h2>General Sibling Selector</h2>
+            <pre><p>
+        .item-1 ~ div  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>.item-1</h3>
+                <div id="active">Div</div>
+                <div id="active">Div</div>
+                <ul>
+                    UL
+                    <li class="li">List Item</li>
+                </ul>
+                <p>
+                    The <b>General Sibling</b> combinator uses the
+                    <b>tilde ( ~ )</b> sign to select every element that is
+                    preceded by the first element, without having to be a
+                    direct sibling to the first element.
+                </p>
+            </section>
+        </section>
+
+        <!--!   Attribute Selector  -->
+        <section id="attributeSel" class="card_Cont">
+            <h2>Attribute Selector</h2>
+            <pre><p>
+        li[target]  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>.item-1</h3>
+                <div>Div</div>
+                <div>Div</div>
+                <ul>
+                    UL
+                    <li id="active" class="li" target="_blank">
+                        List Item [Target]
+                    </li>
+                </ul>
+                <p>
+                    The <b>Attribute</b> selector is used to select elements
+                    with a specified attribute. The following example
+                    selects all <b>List Item</b> elements with a target
+                    attribute.
+                </p>
+            </section>
+        </section>
+
+        <!--!   Attribute & Attribute Value Selector  -->
+        <section id="att&att" class="card_Cont">
+            <h2>Attribute & Attribute Value Selector</h2>
+            <pre><p>
+        [target="_blank"]  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>.item-1</h3>
+                <div id="active">[Target="_blank"]</div>
+                <div>Div</div>
+                <ul>
+                    UL
+                    <li id="active" class="li" target="_blank">
+                        List Item [Target="_blank"]
+                    </li>
+                </ul>
+                <p>
+                    Select element(s) that have the specified attribute and
+                    attribute value. The following example selects all
+                    elements with <b> [target="_blank"]</b>, a target
+                    attribute & attribute value.
+                </p>
+            </section>
+        </section>
+
+        <!--!   Attribute & one of the Attribute's Values Selector  -->
+        <section id="attributeOne" class="card_Cont">
+            <h2>Attribute & one of the Attribute's Values Selector</h2>
+            <pre><p>
+        [target~="blue"]  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>.item-1</h3>
+                <div id="active">[Target="blue"]</div>
+                <div id="active">Div [Target="green blue"]</div>
+                <ul>
+                    UL
+                    <li class="li" target="_blank">
+                        List Item [Target="_blank"]
+                    </li>
+                </ul>
+                <p>
+                    The <b>[attribute~="value"]</b> selector is used to
+                    select elements with an attribute value containing a
+                    specified word. The following example selects all
+                    elements with a title attribute that contains a
+                    space-separated list of words, one of which is "blue".
+                </p>
+            </section>
+        </section>
+
+        <!--!   Attribute & Partial Value Selector  -->
+        <section id="partial" class="card_Cont">
+            <h2>Attribute & Partial Value Selector</h2>
+            <pre><p>
+        [class*="te"]  {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>.item-1</h3>
+                <div id="active">[Class="text"]</div>
+                <div id="active">Div [Class"green blue_test"]</div>
+                <ul>
+                    UL
+                    <li class="li">List Item [Class="blank"]</li>
+                </ul>
+                <p>
+                    The <b>[attribute*="value"]</b> selector is used to
+                    select elements whose attribute value contains a
+                    specified value. The following example selects all
+                    elements with a class attribute value that contains
+                    "te".
+                </p>
+            </section>
+        </section>
+
+        <!--!   Attribute & Starting Value Selector  -->
+        <section id="startingValue" class="card_Cont">
+            <h2>Attribute & Starting Value Selector</h2>
+            <pre><p>
+        a[href⌃="http"]  {
+            background-color: aquamarine;
+        }
+        a[href⌃="#"]  {
+            background-color: lightblue;
+        }
+        a[href⌃="/"]  {
+            background-color: lightgreen;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>.item-1</h3>
+                <div id="active">a[href⌃="http"]</div>
+                <div class="lightBlue">a[href⌃="#"]</div>
+                <ul>
+                    UL
+                    <li class="lightGreen" class="li">
+                        List Item a[href⌃="/"]
+                    </li>
+                </ul>
+                <p>
+                    The <b>[attribute*="value"]</b> selector is used to
+                    select elements whose attribute value contains a
+                    specified value. The following example selects all
+                    elements with a class attribute value that contains
+                    <b>"te"</b>.
+                </p>
+            </section>
+        </section>
+
+        <!--!   Attribute & Ending Value Selector  -->
+        <section id="endingValue" class="card_Cont">
+            <h2>Attribute & Ending Value Selector</h2>
+            <pre><p>
+        [class$="test"]  {
+            background-color: aquamarine;
+        }
+
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>.item-1</h3>
+                <div id="active">[class="first_test"]</div>
+                <div id="active">[class="test"]</div>
+                <ul>
+                    UL
+                    <li class="li">List Item [class="second"]</li>
+                </ul>
+                <p>
+                    The <b>[attribute$="value"] </b> selector is used to
+                    select elements whose attribute value ends with a
+                    specified value. The following example selects all
+                    elements with a class attribute with a value of
+                    <b>"test"</b> or ends with <b>"test"</b>.
+                </p>
+            </section>
+        </section>
+
+        <!--! Pseudo-Class, Link Selectors  -->
+        <section id="PseudoClass" class="card_Cont">
+            <h2>Pseudo-Class, Link Selectors</h2>
+            <pre><p>
+        Selector:Pseudo-class  {
+            Property: value;
+        }
+
+        a:link {
+            background-color: aquamarine;
+        }
+        a:visited {
+            background-color: lightgreen;
+        }
+        a:hover {
+            background-color: yellow;
+        }
+        a:active {
+            background-color: lightblue;
+        }
+
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>H3</h3>
+                <div class="lightBlue">a:active</div>
+                <div class="yellow">a:hover</div>
+                <div class="lightGreen">a:visited</div>
+                <div class="class">a:link</div>
+                <ul>
+                    UL
+                    <li class="li">List Item</li>
+                </ul>
+                <p>
+                    A Pseudo-Class is used to define a special state of an
+                    element. You can use it to Style an element when a user
+                    mouses over it, Style visited and unvisited links
+                    differently, Style an element when it gets focus. <br />
+                    <b>Note:</b> a:hover MUST come after a:link and
+                    a:visited in the CSS definition in order to be
+                    effective! a:active MUST come after a:hover in the CSS
+                    definition in order to be effective! Pseudo-class names
+                    are not case-sensitive.
+                </p>
+            </section>
+        </section>
+
+        <!--!   Attribute & Ending Value Selector  -->
+        <section id="endingValue" class="card_Cont">
+            <h2>Attribute & Ending Value Selector</h2>
+            <pre><p>
+        [class$="test"]  {
+            background-color: aquamarine;
+        }
+
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>.item-1</h3>
+                <div id="active">[class="first_test"]</div>
+                <div id="active">[class="test"]</div>
+                <ul>
+                    UL
+                    <li class="li">List Item [class="second"]</li>
+                </ul>
+                <p>
+                    The <b>[attribute$="value"] </b> selector is used to
+                    select elements whose attribute value ends with a
+                    specified value. The following example selects all
+                    elements with a class attribute with a value of
+                    <b>"test"</b> or ends with <b>"test"</b>.
+                </p>
+            </section>
+        </section>
+
+        <!--!  Disabled Input Element(s)  -->
+        <section id="disabled" class="card_Cont">
+            <h2>Disabled Input Element(s)</h2>
+            <pre><p>
+        input[type="text"] {
+            background-color: aquamarine;
+        }
+
+        input[type="text"]:disabled {
+            background-color: lightBlue;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3>H3</h3>
+                <input class="class" placeholder="input box Active Click To See!" />
+                <input class="lightBlue" placeholder="input box Try It Disabled!" disabled />
+                <div>Div</div>
+                <div>Div</div>
+                <ul>
+                    UL
+                    <li class="li">List Item</li>
+                </ul>
+                <p>
+                    The <b>:disabled</b> selector matches every disabled
+                    element (mostly used on form elements).
+                </p>
+            </section>
+        </section>
+
+        <!--!  First-Child Selector  -->
+        <section id="firstChild" class="card_Cont">
+            <h2>First-Child Selector</h2>
+            <pre><p>
+        div:first-child {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <h3 id="active">First-child</h3>
+                <div>Second-child</div>
+                <div>Third-child</div>
+                <div>Fourth-child</div>
+                <ul>
+                    (UL) Fifth-child
+                    <li class="li">(List Item) Grand-Child</li>
+                </ul>
+                <p>
+                    The first-child selector selects the first child of it's
+                    parent. Select and style every element that is the first
+                    child of its parent:
+                </p>
+            </section>
+        </section>
+
+        <!--!  Last-Child Selector  -->
+        <section id="lastChild" class="card_Cont">
+            <h2>Last-Child Selector</h2>
+            <pre><p>
+        div:last-child {
+            background-color: aquamarine;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <div>First-child</div>
+                <div>Second-child</div>
+                <div>Third-child</div>
+                <div id="active">Fourth-child</div>
+                <p>
+                    The <b>:last-child</b> selector matches every element
+                    that is the last child of its parent.
+                </p>
+            </section>
+        </section>
+
+        <!--!  Nth-Child Selector  -->
+        <section id="nthChild" class="card_Cont">
+            <h2>Nth-Child Selector</h2>
+            <pre><p>
+    (Selects every odd-numbered child)
+   :nth-child(odd)  OR :nth-child(2n+1)
+
+   (Selects every even-numbered child)
+   :nth-child(even)  OR :nth-child(2n)
+
+
+    div:nth-child(Even) {
+        background-color: aquamarine;
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div>1 ODD</div>
+                <div id="active">2 EVEN</div>
+                <div>3 ODD</div>
+                <div id="active">4 EVEN</div>
+                <div>5 ODD</div>
+                <p>
+                    The <b>:nth-child</b> pseudo-class targets elements
+                    based on their position within their parent, allowing
+                    for a wide variety of selections. Nth-child also lets
+                    you select elements in patterns. The <b>'n'</b> in the
+                    formula is like a counter, letting you target elements
+                    in repeating cycles. For instance, :nth-child(3n) would
+                    target every third element.
+                </p>
+            </section>
+        </section>
+
+        <!--!  Nth-Last-Child Selector  -->
+        <section id="nthLastChild" class="card_Cont">
+            <h2>Nth-Last-Child Selector</h2>
+            <pre><p>
+    div:nth-last-child(2) {
+        background-color: aquamarine;
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div>1 ODD</div>
+                <div>2 EVEN</div>
+                <div>3 ODD</div>
+                <div id="active">4 EVEN</div>
+                <div>5 ODD</div>
+                <p>
+                    The <b>:nth-last-child</b> pseudo-class is similar to
+                    :nth-child, but it counts from the last child backwards.
+                </p>
+            </section>
+        </section>
+
+        <!--! Only-Child Selector  -->
+        <section id="onlyChild" class="card_Cont">
+            <h2>Only-Child Selector</h2>
+            <pre><p>
+    div:only-child(2) {
+        background-color: aquamarine;
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div id="div1">
+                    <div>Child 1</div>
+                    <div>Child 2</div>
+                </div>
+                <div id="div2">
+                    <div id="active">Only Child</div>
+                </div>
+                <p>
+                    The <b>:only-child</b> pseudo-class targets an element
+                    if it's the only child element of its parent.
+                </p>
+            </section>
+        </section>
+
+        <!--! First-Of-Type Selector  -->
+        <section id="firstType" class="card_Cont">
+            <h2>First-Of-Type Selector</h2>
+            <pre><p>
+    div:first-of-type {
+        background-color: aquamarine;
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div>H3</div>
+                <div>P</div>
+                <div id="active">Div 1</div>
+                <div>Div 2</div>
+
+                <p>
+                    The <b>:first-of-type</b> pseudo-class targets the first
+                    element of its type within its parent.
+                </p>
+            </section>
+        </section>
+
+        <!--! Last-Of-Type Selector  -->
+        <section id="lastType" class="card_Cont">
+            <h2>Last-Of-Type Selector</h2>
+            <pre><p>
+    p:last-of-type {
+        background-color: aquamarine;
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div>P</div>
+                <div id="active">P</div>
+                <div>Div 1</div>
+                <div>Div 2</div>
+
+                <p>
+                    The <b>:last-of-type</b> pseudo-class targets the last
+                    element of its type within a parent. Above we select the
+                    last type of <b>P</b> element.
+                </p>
+            </section>
+        </section>
+
+        <!--! Nth Of Type Selector  -->
+        <section id="nthType" class="card_Cont">
+            <h2>Nth-Of-Type Selector</h2>
+            <pre><p>
+    p:nth-of-type(3) {
+        background-color: aquamarine;
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div>P</div>
+                <div>P</div>
+                <div id="active">P</div>
+                <div>Div 2</div>
+
+                <p>
+                    The <b>:nth-of-type</b> pseudo-class matches elements
+                    based on their type and position among siblings. Above
+                    we select the 3rd <b>P</b> element.
+                </p>
+            </section>
+        </section>
+
+        <!--! Nth Last Of Type Selector  -->
+        <section id="nthLastType" class="card_Cont">
+            <h2>Nth-Last-Of-Type Selector</h2>
+            <pre><p>
+    div:nth-last-of-type(3) {
+        background-color: aquamarine;
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div>P</div>
+                <div id="active">div 1 (3rd from last)</div>
+                <div>Div 2 (2nd from last)</div>
+                <div>Div 3 (1st from last)</div>
+
+                <p>
+                    The <b>:nth-last-of-type</b> pseudo-class matches
+                    elements based on their type and position among
+                    siblings, but counting from the end! Above we select the
+                    <b>3rd div</b> element from the last <b>div</b>.
+                </p>
+            </section>
+        </section>
+
+        <!--! Only Of Type Selector  -->
+        <section id="onlyOfType" class="card_Cont">
+            <h2>Only-Of-Type Selector</h2>
+            <pre><p>
+    :only-of-type {
+        background-color: aquamarine;
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div id="active">P</div>
+                <div>div</div>
+                <div>Div</div>
+                <div>Div</div>
+
+                <p>
+                    The <b>:nth-last-of-type</b> pseudo-class targets an
+                    element that is the only element of its type among its
+                    siblings.
+                </p>
+            </section>
+        </section>
+
+        <!--! Not() Selector  -->
+        <section id="not" class="card_Cont">
+            <h2>Not() Selector</h2>
+            <pre><p>
+    div:not() {
+        background-color: aquamarine;
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div id="active">Div</div>
+                <div id="active">Div</div>
+                <div>Div With/ .exclude</div>
+                <div id="active">Div</div>
+
+                <p>
+                    The <b>:not()</b> functional pseudo-class allows you to
+                    target elements that do not match a specified selector
+                    or condition. It's essentially an exclusion filter!
+                    Above we target everything except the
+                    <b>.exclude</b> class.
+                </p>
+            </section>
+        </section>
+
+        <!--! Has() Selector  -->
+        <section id="has" class="card_Cont">
+            <h2>Has() Selector</h2>
+            <pre><p>
+    div:has(p.special) {
+        background-color: aquamarine;
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div id="has1">
+                    P Parent
+                    <p>Child</p>
+                </div>
+
+                <div id="has2">
+                    P Parent .special
+                    <p>Child</p>
+                </div>
+
+                <p>
+                    The <b>:has()</b> functional pseudo-class allows to
+                    style an element if it contains a certain element or
+                    another selector. Above we select and style the Parent
+                    if the child is a <b>P</b> element with a class of
+                    <b>.special</b>.
+                </p>
+            </section>
+        </section>
+
+        <!--! First Letter Selector  -->
+        <section id="firstLetter" class="card_Cont">
+            <h2>First Letter Selector</h2>
+            <pre><p>
+    p::first-letter {
+        font-size: 2rem:
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div>Paragraph</div>
+
+                <p>
+                    The <b>::first-letter</b> pseudo-element is used to
+                    style the first letter of a block-level element,
+                    allowing for design elements like drop caps. Above we
+                    select the first letter and add font-size: 2rem; to the
+                    first letter.
+                </p>
+            </section>
+        </section>
+
+        <!--! First Line Selector  -->
+        <section id="firstLine" class="card_Cont">
+            <h2>First Line Selector</h2>
+            <pre><p>
+    p::first-line {
+        font-size: 1rem:
+        color: blue;
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div>
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                    Officiis similique assumenda<br />
+                    <br />
+                    P -Element
+                </div>
+
+                <p>
+                    The <b>::first-line</b> pseudo-element is used to style
+                    the first line of a block-level element. This allows for
+                    typographic effects that can adapt dynamically based on
+                    the size of the containing element and the font size.
+                </p>
+            </section>
+        </section>
+
+        <!--! PlaceHolder Selector  -->
+        <section id="placeHolder" class="card_Cont">
+            <h2>PlaceHolder Selector</h2>
+            <pre><p>
+    input::placeholder {
+        color: blue;
+    }
+                </p></pre>
+            <section class="visual_Cont">
+                <div>Div</div>
+                <input type="text" name="name" placeholder="Input: Placeholder Text" />
+
+                <p>
+                    The <b>::placeholder</b> pseudo-element is used to style
+                    the placeholder text of form fields like
+                    <b>input</b> and
+                    <b>textArea</b>
+                </p>
+            </section>
+        </section>
+
+        <!--! Selection Selector  -->
+        <section id="selection" class="card_Cont">
+            <h2>Selection Selector</h2>
+            <pre><p>
+        ::selection {
+            background-color: limegreen;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <div class="hoverMe">Div Highlight Me with pointer!</div>
+                <div>Div</div>
+                <div>Div Highlight Me See the difference!</div>
+                <div>Div</div>
+
+                <p>
+                    The <b>::selection</b> pseudo-element is used to style
+                    the portion of an element that has been highlighted or
+                    selected by the user. Note: when a user clicks and drags
+                    to select text, the ::selection pseudo-element can be
+                    used to modify the background color, text color, and
+                    other styles of that selection. Above the element
+                    targeted by selection will highlight lime green.
+                </p>
+            </section>
+        </section>
+
+        <!--! Marker Selector  -->
+        <section id="marker" class="card_Cont">
+            <h2>Marker Selector</h2>
+            <pre><p>
+        li::marker {
+            color: red;
+        }
+                </p></pre>
+            <section class="visual_Cont">
+                <div>Div</div>
+                <div>Div</div>
+                <ul>
+                    UL
+                    <li class="li2">Li</li>
+                </ul>
+
+                <p>
+                    The <b>::marker</b> pseudo-element is used to style
+                    marker boxes in list items, which typically contain
+                    bullets (for unordered lists) or numbers/letters (for
+                    ordered lists). Above notice the red dot, instead of it
+                    being black.
+                </p>
+            </section>
+        </section>
+
+        <div class="returnToTop">
+            <p>
+                This is the end of the visual guide, I will be adding more
+                over time. I appreciate the visit and hope you found this
+                useful to visualize what a selector does. Below you can
+                contact me for any questions or concerns.
+            </p>
+            <br />
+            <p>
+                Contact/Questions:
+                <a href="mailto:questions@noobiej.tech">questions@noobiej.tech</a>
+                <br /><br />
+                <a href="https://www.youtube.com/@noobiejs" target="_blank">YouTube</a>
+            </p>
+            <div>
+                <a href="#" id="top">Top</a>
+                <a href="#bottom" id="bottom"></a>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
